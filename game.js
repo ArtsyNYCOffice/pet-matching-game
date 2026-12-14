@@ -1,4 +1,4 @@
-/* People + Pets matching game.
+/* People + Pets matching game. The pets stay in place; players drag each owner's face beside the right pet.
    Data comes from data/pairs.json. Each entry is one owner with one pet. The owners are dealt into
    three random rounds each time someone plays. A pet is correct in a frame when it belongs to that frame's
    owner, so someone listed twice (two pets) can take either of their pets in either of their frames. Photos are file paths such as "photos/maya.jpg".
@@ -120,16 +120,17 @@
     }
     function count(o) { return Object.keys(o).length; }
 
-    function face(pet) {
-      if (pet.petPhoto) return '<img src="' + esc(pet.petPhoto) + '" alt="" draggable="false" decoding="async">';
-      var hue = (pet.i * 36 + 12) % 360;
-      return '<span class="ph" style="--h:' + hue + '"><b>' + esc(pet.pet[0].toUpperCase()) + '</b><i>' + esc(pet.type) + '</i></span>';
+    /* The tiles people drag are the owners' faces. */
+    function face(p) {
+      if (p.ownerPhoto) return '<img src="' + esc(p.ownerPhoto) + '" alt="" draggable="false" decoding="async">';
+      var hue = (p.i * 36 + 200) % 360;
+      return '<span class="ph" style="--h:' + hue + '"><b>' + esc(initials(p.owner)) + '</b></span>';
     }
     function petBtn(pet, where, disabled, selected) {
       return '<button type="button" class="pet' + (where === 'slot' ? ' inslot' : '') + (selected ? ' sel' : '') + '"' +
         ' data-pet="' + pet.id + '" data-where="' + where + '"' + (disabled ? ' disabled' : '') +
         (where === 'shelf' ? ' aria-pressed="' + (selected ? 'true' : 'false') + '"' : '') +
-        ' aria-label="' + esc(pet.pet) + ', ' + esc(pet.type) + '">' + face(pet) + '<span class="pn">' + esc(pet.pet) + '</span></button>';
+        ' aria-label="' + esc(pet.owner) + '">' + face(pet) + '<span class="pn">' + esc(pet.owner) + '</span></button>';
     }
 
     function render() {
@@ -156,10 +157,10 @@
         if (state.justGraded) anim = cls === 'ok' ? ' cheer' : cls === 'bad' ? ' shake' : '';
 
         var res;
-        if (cls === 'ok') res = 'Match · ' + esc(byId[petId].pet);
+        if (cls === 'ok') res = 'Match · ' + esc(byId[petId].owner);
         else if (cls === 'bad') res = 'Not a match';
-        else if (cls === 'rev') res = 'Answer · ' + esc(byId[petId].pet);
-        else res = petId ? 'Pet placed' : 'Needs a pet';
+        else if (cls === 'rev') res = 'Answer · ' + esc(byId[petId].owner);
+        else res = petId ? 'Face placed' : 'Needs a face';
 
         var slot;
         if (petId) {
@@ -167,17 +168,17 @@
           slot = '<div class="slot filled' + (state.lastPlaced === p.id ? ' fresh' : '') + '" data-slot="' + p.id + '">' +
             petBtn(byId[petId], 'slot', !play || isLocked, false) + badge + '</div>';
         } else {
-          slot = '<button type="button" class="slot" data-slot="' + p.id + '" aria-label="Empty frame next to ' + esc(p.owner) + '"' +
+          slot = '<button type="button" class="slot" data-slot="' + p.id + '" aria-label="Empty frame next to ' + esc(p.pet) + '"' +
             (play ? '' : ' disabled') + '>' + ICON.plus + '</button>';
         }
-        var portrait = p.ownerPhoto
-          ? '<img src="' + esc(p.ownerPhoto) + '" alt="" decoding="async">'
-          : esc(initials(p.owner));
-        var hue = (idx * 36 + 200) % 360;
+        var portrait = p.petPhoto
+          ? '<img src="' + esc(p.petPhoto) + '" alt="" decoding="async">'
+          : esc(p.pet[0].toUpperCase());
+        var hue = (idx * 36 + 12) % 360;
         return '<li class="row' + (cls ? ' ' + cls : '') + anim + '" data-owner="' + p.id + '" style="--n:' + idx + '">' +
-          '<div class="portrait" style="--h:' + hue + '" role="img" aria-label="Portrait of ' + esc(p.owner) + '">' + portrait + '</div>' +
-          '<div class="who"><span class="cap">No. ' + String(idx + 1).padStart(2, '0') + '</span>' +
-          '<p class="name">' + esc(p.owner) + '</p><span class="cap res">' + res + '</span></div>' +
+          '<div class="portrait" style="--h:' + hue + '" role="img" aria-label="Photo of ' + esc(p.pet) + ', ' + esc(p.type) + '">' + portrait + '</div>' +
+          '<div class="who"><span class="cap">' + esc(p.type) + '</span>' +
+          '<p class="name">' + esc(p.pet) + '</p><span class="cap res">' + res + '</span></div>' +
           slot + '</li>';
       }).join('');
 
@@ -198,7 +199,7 @@
         actions = '<button type="button" class="btn" data-act="submit"' + (n < T ? ' disabled' : '') + '>Submit</button>';
       } else if (state.phase === 'graded') {
         if (correct === T) {
-          status = rd + '<strong>' + correct + '/' + T + '</strong> correct. Every pet is home.';
+          status = rd + '<strong>' + correct + '/' + T + '</strong> correct. Every face found its pet.';
           actions = nextBtn(true);
         } else {
           status = rd + '<strong>' + correct + '/' + T + '</strong> correct';
@@ -272,9 +273,9 @@
       var perfect = sum === all;
       wall.innerHTML = '<li class="final"><p class="cap">Final score</p>' +
         '<p class="big"><strong>' + sum + '</strong> of ' + all + '</p>' +
-        '<p class="sub">' + (perfect ? 'Every pet matched on the first try.' : 'pets matched to the right person on the first try.') + '</p>' +
+        '<p class="sub">' + (perfect ? 'Every person matched to their pet on the first try.' : 'people matched to the right pet on the first try.') + '</p>' +
         '<ul class="rounds">' + lines + '</ul>' +
-        '<p class="sub">Play again and the people and pets get shuffled into new rounds.</p></li>';
+        '<p class="sub">Play again and the pets and people get shuffled into new rounds.</p></li>';
       shelf.hidden = true; shelf.innerHTML = '';
       statusEl.innerHTML = '<span class="rd">Done</span><strong>' + sum + '/' + all + '</strong> on the first try';
       actionsEl.innerHTML = '<button type="button" class="btn" data-act="reset">Play again</button>';

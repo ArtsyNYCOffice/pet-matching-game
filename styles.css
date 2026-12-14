@@ -64,7 +64,7 @@ h1 { margin: 8px 0 12px; max-width: 18ch; font: 800 clamp(32px, 7vw, 54px)/1.02 
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
 }
 .row {
-  position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr) var(--tile);
+  position: relative; display: grid; grid-template-columns: var(--tile) minmax(0, 1fr) var(--tile);
   gap: 12px; align-items: center; padding: 10px; background: var(--surface);
   border: 1.5px solid transparent; border-radius: 6px;
   transition: background-color .15s, border-color .15s;
@@ -74,7 +74,7 @@ h1 { margin: 8px 0 12px; max-width: 18ch; font: 800 clamp(32px, 7vw, 54px)/1.02 
 .row.bad { background: var(--bad-bg); border-color: var(--bad); }
 .row.rev { border-color: var(--accent); }
 .portrait {
-  width: 56px; height: 56px; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
+  width: var(--tile); height: var(--tile); border-radius: 6px; overflow: hidden; display: grid; place-items: center;
   background: hsl(var(--h) var(--ph-s) var(--ph-l)); color: hsl(var(--h) var(--ph-s) var(--ph-t));
   font: 700 18px/1 var(--f-display);
 }

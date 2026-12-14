@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>People + Pets Matching Game</title>
-<meta name="description" content="Drag each pet photo into the frame beside its owner, then submit to see which matches are right.">
+<meta name="description" content="Drag each owner’s face into the frame beside their pet, then submit to see which matches are right.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Mono:wght@400;500&family=Inter:wght@400..600&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
 <header class="top"><div class="wrap">
   <p class="eyebrow">Yearbook ’26 · People + Pets</p>
-  <h1>Hang each pet beside its person.</h1>
-  <p class="lede">Drag a pet from the shelf at the bottom of the screen into the frame next to its owner. Each pet’s name is on its photo. Place every pet, then press Submit to see what you got right. There are three rounds.</p>
-  <p class="hint">On a touch screen you can also tap a pet, then tap a frame.</p>
+  <h1>Match each face to its pet.</h1>
+  <p class="lede">Each pet stays put. Drag a person’s face from the shelf at the bottom of the screen into the frame next to their pet. Place every face, then press Submit to see what you got right. There are three rounds.</p>
+  <p class="hint">On a touch screen you can also tap a face, then tap a frame.</p>
 </div></header>
 
-<main class="wrap"><ul class="wall" id="wall" aria-label="Employees"></ul></main>
+<main class="wrap"><ul class="wall" id="wall" aria-label="Pets"></ul></main>
 <footer class="wrap foot">Yearbook ’26 · People + Pets</footer>
 
 <div class="dock" id="dock"><div class="wrap">
@@ -25,10 +25,10 @@
     <div class="status" id="status" aria-live="polite"></div>
     <div class="actions" id="actions"></div>
   </div>
-  <div class="shelf" id="shelf" role="group" aria-label="Pet shelf"></div>
+  <div class="shelf" id="shelf" role="group" aria-label="Owner faces"></div>
 </div></div>
 
 <noscript><p class="wrap">This game needs JavaScript turned on.</p></noscript>
-<script src="game.js"></script>
+<script src="game.js?v=3"></script>
 </body>
 </html>
