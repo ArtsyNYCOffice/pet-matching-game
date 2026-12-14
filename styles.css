@@ -1,23 +1,25 @@
 /* Layout: a gallery wall. Header, then a grid of owner rows (portrait, wall label, empty frame),
    then a sticky dock holding the pet shelf, the placed count and the Submit button. */
 :root {
-  --bg: #F1F2F5;
-  --surface: #FFFFFF;
-  --ink: #15171C;
-  --muted: #596074;
-  --line: #D8DBE3;
-  --slot: #8E95A8;
-  --accent: #2B44FF;
+  --bg: #C6D2AD;
+  --veil: rgb(255 255 255 / 0);
+  --surface: rgb(251 253 246 / .92);
+  --panel: #F7FAF1;
+  --ink: #15261D;
+  --muted: #38483E;
+  --line: rgb(30 70 50 / .2);
+  --slot: #5B7466;
+  --accent: #1A5F63;
   --on-accent: #FFFFFF;
-  --ok: #0F6F37;
-  --ok-bg: #E3F3E9;
+  --ok: #17703A;
+  --ok-bg: #DCF0DF;
   --bad: #B42D25;
-  --bad-bg: #FBE6E4;
+  --bad-bg: #FBE3DF;
   --on-solid: #FFFFFF;
-  --ph-s: 55%;
+  --ph-s: 35%;
   --ph-l: 80%;
-  --ph-t: 22%;
-  --shadow: rgb(0 0 0 / .08);
+  --ph-t: 24%;
+  --shadow: rgb(20 50 35 / .14);
   --f-display: 'Bricolage Grotesque', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
   --f-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -28,21 +30,25 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0F1115; --surface: #181B21; --ink: #ECEEF3; --muted: #9AA1B2; --line: #2B2F38; --slot: #5A6172;
-    --accent: #8C9BFF; --on-accent: #0F1115; --ok: #5BD08B; --ok-bg: #14291E; --bad: #FF8A80; --bad-bg: #301816;
-    --on-solid: #0F1115; --ph-s: 35%; --ph-l: 28%; --ph-t: 86%; --shadow: rgb(0 0 0 / .4);
+    --bg: #15201A; --veil: rgb(10 22 16 / .86); --surface: rgb(24 36 29 / .92); --panel: #1A2720; --ink: #E8F0E6; --muted: #A9BBAE;
+    --line: rgb(200 230 210 / .18); --slot: #6F8B7A; --accent: #8FD6CB; --on-accent: #0E1F1B; --ok: #6FD89A; --ok-bg: #163123;
+    --bad: #FF9A90; --bad-bg: #351B18; --on-solid: #0E1F1B; --ph-s: 25%; --ph-l: 28%; --ph-t: 86%; --shadow: rgb(0 0 0 / .4);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0F1115; --surface: #181B21; --ink: #ECEEF3; --muted: #9AA1B2; --line: #2B2F38; --slot: #5A6172;
-  --accent: #8C9BFF; --on-accent: #0F1115; --ok: #5BD08B; --ok-bg: #14291E; --bad: #FF8A80; --bad-bg: #301816;
-  --on-solid: #0F1115; --ph-s: 35%; --ph-l: 28%; --ph-t: 86%; --shadow: rgb(0 0 0 / .4);
+  --bg: #15201A; --veil: rgb(10 22 16 / .86); --surface: rgb(24 36 29 / .92); --panel: #1A2720; --ink: #E8F0E6; --muted: #A9BBAE;
+  --line: rgb(200 230 210 / .18); --slot: #6F8B7A; --accent: #8FD6CB; --on-accent: #0E1F1B; --ok: #6FD89A; --ok-bg: #163123;
+  --bad: #FF9A90; --bad-bg: #351B18; --on-solid: #0E1F1B; --ph-s: 25%; --ph-l: 28%; --ph-t: 86%; --shadow: rgb(0 0 0 / .4);
   color-scheme: dark;
 }
 
 [hidden] { display: none !important; }
 img { max-width: 100%; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background: linear-gradient(var(--veil), var(--veil)), url('assets/bg.jpg') center top / cover no-repeat;
+}
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.45 var(--f-body); }
 body.dragging, body.dragging * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
 .wrap {
@@ -140,10 +146,10 @@ body.has-selection .slot:not(.filled) { border-color: var(--accent); color: var(
 
 /* Dock */
 .dock {
-  position: sticky; bottom: 0; z-index: 20; background: var(--surface); border-top: 1px solid var(--line);
+  position: sticky; bottom: 0; z-index: 20; background: var(--panel); border-top: 1px solid var(--line);
   padding-bottom: env(safe-area-inset-bottom, 0px); box-shadow: 0 -8px 24px var(--shadow);
 }
-.dock.over-dock { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.dock.over-dock { background: color-mix(in srgb, var(--accent) 12%, var(--panel)); }
 .dock .wrap { padding-block: 10px; display: grid; gap: 8px; }
 .dock-top { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
 .status { min-width: 0; font: 500 13px/1.3 var(--f-mono); letter-spacing: .03em; color: var(--muted); font-variant-numeric: tabular-nums; }
