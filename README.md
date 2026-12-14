@@ -16,7 +16,7 @@ It is a plain static site: no build step, no dependencies.
 
 ## Update the pairings
 
-Open `data/pairs.json`. Each entry is one owner with their own pet:
+Open `data/pairs.json`. Each entry is one owner with one pet:
 
 ```json
 { "owner": "Maya Chen", "ownerPhoto": "photos/owner-maya-chen.jpg",
@@ -34,9 +34,10 @@ These match the columns in the "'26 YB Matching Game" Google Sheet:
 | Pet Type | `type` |
 
 Notes:
-- A pet is correct only beside the owner in its own entry.
+- A pet is correct in a frame when it belongs to that frame's owner. Someone with two pets gets two entries with the same owner name and photo, and either pet counts in either frame.
+- The owners are dealt into three random rounds each time someone plays, and the final score counts first-try matches.
 - Leave a photo as `""` to show a placeholder tile with initials.
-- Order in the file is the order on the page. Pets are shuffled on the shelf every time.
+- Order in the file is the order on the page. Rounds and the pet shelf are reshuffled every time.
 - Keep the commas and quotation marks exactly as in the example. A missing comma stops the game from loading, and the page will say so.
 
 ## Add photos

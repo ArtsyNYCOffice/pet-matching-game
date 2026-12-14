@@ -1,12 +1,163 @@
 [
-  { "owner": "Tomás Rivera",   "ownerPhoto": "photos/owner-tomas-rivera.jpg",   "pet": "Rio",        "petPhoto": "photos/pet-rio.jpg",        "type": "Bird" },
-  { "owner": "Leo Park",       "ownerPhoto": "photos/owner-leo-park.jpg",       "pet": "Marmalade",  "petPhoto": "photos/pet-marmalade.jpg",  "type": "Cat" },
-  { "owner": "Ben Castellano", "ownerPhoto": "photos/owner-ben-castellano.jpg", "pet": "Hamish",     "petPhoto": "photos/pet-hamish.jpg",     "type": "Cow" },
-  { "owner": "Sam Whitfield",  "ownerPhoto": "photos/owner-sam-whitfield.jpg",  "pet": "Waffles",    "petPhoto": "photos/pet-waffles.jpg",    "type": "Dog" },
-  { "owner": "Priya Nair",     "ownerPhoto": "photos/owner-priya-nair.jpg",     "pet": "Biscuit",    "petPhoto": "photos/pet-biscuit.jpg",    "type": "Dog" },
-  { "owner": "Aisha Rahman",   "ownerPhoto": "photos/owner-aisha-rahman.jpg",   "pet": "Ziggy",      "petPhoto": "photos/pet-ziggy.jpg",      "type": "Dog" },
-  { "owner": "Hannah Okafor",  "ownerPhoto": "photos/owner-hannah-okafor.jpg",  "pet": "Pickles",    "petPhoto": "photos/pet-pickles.jpg",    "type": "Ferret" },
-  { "owner": "Jordan Ellis",   "ownerPhoto": "photos/owner-jordan-ellis.jpg",   "pet": "Sunny",      "petPhoto": "photos/pet-sunny.jpg",      "type": "Lizard" },
-  { "owner": "Maya Chen",      "ownerPhoto": "photos/owner-maya-chen.jpg",      "pet": "Clementine", "petPhoto": "photos/pet-clementine.jpg", "type": "Rabbit" },
-  { "owner": "Dana Kowalski",  "ownerPhoto": "photos/owner-dana-kowalski.jpg",  "pet": "Mochi",      "petPhoto": "photos/pet-mochi.jpg",      "type": "Tortoise" }
+  {
+    "owner": "Johnnatan",
+    "ownerPhoto": "photos/owner-johnnatan.jpg",
+    "pet": "Aldo",
+    "petPhoto": "photos/pet-aldo-johnnatan.jpg",
+    "type": "Dog"
+  },
+  {
+    "owner": "Carlos",
+    "ownerPhoto": "photos/owner-carlos.jpg",
+    "pet": "Gumball",
+    "petPhoto": "photos/pet-gumball-carlos.jpg",
+    "type": "Dog"
+  },
+  {
+    "owner": "Ploi",
+    "ownerPhoto": "photos/owner-ploi.jpg",
+    "pet": "Bean",
+    "petPhoto": "photos/pet-bean-ploi.jpg",
+    "type": "Dog"
+  },
+  {
+    "owner": "Angelo",
+    "ownerPhoto": "photos/owner-angelo.jpg",
+    "pet": "Sachi",
+    "petPhoto": "photos/pet-sachi-angelo.jpg",
+    "type": "Dog"
+  },
+  {
+    "owner": "Lark",
+    "ownerPhoto": "photos/owner-lark.jpg",
+    "pet": "Pepper",
+    "petPhoto": "photos/pet-pepper-lark.jpg",
+    "type": "Dog"
+  },
+  {
+    "owner": "Richard",
+    "ownerPhoto": "photos/owner-richard.jpg",
+    "pet": "Whiskey",
+    "petPhoto": "photos/pet-whiskey-richard.jpg",
+    "type": "Dog"
+  },
+  {
+    "owner": "Christine",
+    "ownerPhoto": "photos/owner-christine.jpg",
+    "pet": "Loulou",
+    "petPhoto": "photos/pet-loulou-christine.jpg",
+    "type": "Dog"
+  },
+  {
+    "owner": "Molly",
+    "ownerPhoto": "photos/owner-molly.jpg",
+    "pet": "Wiskie",
+    "petPhoto": "photos/pet-wiskie-molly.jpg",
+    "type": "Dog"
+  },
+  {
+    "owner": "Jackie",
+    "ownerPhoto": "photos/owner-jackie.jpg",
+    "pet": "Trevor",
+    "petPhoto": "photos/pet-trevor-jackie.jpg",
+    "type": "Dog"
+  },
+  {
+    "owner": "Eric",
+    "ownerPhoto": "photos/owner-eric.jpg",
+    "pet": "Tombow",
+    "petPhoto": "photos/pet-tombow-eric.jpg",
+    "type": "Dog"
+  },
+  {
+    "owner": "Chelsie",
+    "ownerPhoto": "photos/owner-chelsie.jpg",
+    "pet": "Ladybird",
+    "petPhoto": "photos/pet-ladybird-chelsie.jpg",
+    "type": "Dog"
+  },
+  {
+    "owner": "Daria",
+    "ownerPhoto": "photos/owner-daria.jpg",
+    "pet": "Selma",
+    "petPhoto": "photos/pet-selma-daria.jpg",
+    "type": "Dog"
+  },
+  {
+    "owner": "Sophie",
+    "ownerPhoto": "photos/owner-sophie.jpg",
+    "pet": "Sky",
+    "petPhoto": "photos/pet-sky-sophie.jpg",
+    "type": "Dog"
+  },
+  {
+    "owner": "Xander",
+    "ownerPhoto": "photos/owner-xander.jpg",
+    "pet": "Finn",
+    "petPhoto": "photos/pet-finn-xander.jpg",
+    "type": "Dog"
+  },
+  {
+    "owner": "Anna",
+    "ownerPhoto": "photos/owner-anna.jpg",
+    "pet": "Finn",
+    "petPhoto": "photos/pet-finn-anna.jpg",
+    "type": "Dog"
+  },
+  {
+    "owner": "Eva",
+    "ownerPhoto": "photos/owner-eva.jpg",
+    "pet": "Tabby",
+    "petPhoto": "photos/pet-tabby-eva.jpg",
+    "type": "Cat"
+  },
+  {
+    "owner": "Katherine",
+    "ownerPhoto": "photos/owner-katherine.jpg",
+    "pet": "Peach",
+    "petPhoto": "photos/pet-peach-katherine.jpg",
+    "type": "Cat"
+  },
+  {
+    "owner": "Amy",
+    "ownerPhoto": "photos/owner-amy.jpg",
+    "pet": "Forrest",
+    "petPhoto": "photos/pet-forrest-amy.jpg",
+    "type": "Cat"
+  },
+  {
+    "owner": "Mounir",
+    "ownerPhoto": "photos/owner-mounir.jpg",
+    "pet": "Mr. Pebbles",
+    "petPhoto": "photos/pet-mr-pebbles-mounir.jpg",
+    "type": "Cat"
+  },
+  {
+    "owner": "Jenn",
+    "ownerPhoto": "photos/owner-jenn.jpg",
+    "pet": "Nova",
+    "petPhoto": "photos/pet-nova-jenn.jpg",
+    "type": "Cat"
+  },
+  {
+    "owner": "Camille",
+    "ownerPhoto": "photos/owner-camille.jpg",
+    "pet": "Panda",
+    "petPhoto": "photos/pet-panda-camille.jpg",
+    "type": "Cat"
+  },
+  {
+    "owner": "Sydney",
+    "ownerPhoto": "photos/owner-sydney.jpg",
+    "pet": "Martini",
+    "petPhoto": "photos/pet-martini-sydney.jpg",
+    "type": "Cat"
+  },
+  {
+    "owner": "Sophie",
+    "ownerPhoto": "photos/owner-sophie.jpg",
+    "pet": "Echo",
+    "petPhoto": "photos/pet-echo-sophie.jpg",
+    "type": "Dog"
+  }
 ]

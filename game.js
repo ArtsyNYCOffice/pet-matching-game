@@ -1,6 +1,7 @@
 /* People + Pets matching game.
-   Data comes from data/pairs.json. Each entry is one owner with their own pet; the pet is
-   correct only in the frame beside that owner. Photos are file paths such as "photos/maya.jpg".
+   Data comes from data/pairs.json. Each entry is one owner with one pet. The owners are dealt into
+   three random rounds each time someone plays. A pet is correct in a frame when it belongs to that frame's
+   owner, so someone listed twice (two pets) can take either of their pets in either of their frames. Photos are file paths such as "photos/maya.jpg".
    Leave a photo blank to show a placeholder tile. */
 (function () {
   'use strict';
@@ -40,7 +41,7 @@
   function start(PAIRS) {
     var $ = function (s) { return document.querySelector(s); };
     var shelf = $('#shelf'), statusEl = $('#status'), actionsEl = $('#actions'), dock = $('#dock');
-    var TOTAL = PAIRS.length;
+    var ROUNDS = Math.min(3, PAIRS.length);
     var byId = {};
     PAIRS.forEach(function (p, i) { byId[p.id] = Object.assign({ i: i }, p); });
 
@@ -74,19 +75,45 @@
     };
 
     var state;
-    function fresh() {
-      state = {
-        order: shuffle(PAIRS.map(function (p) { return p.id; })),
-        placed: {},            // ownerId -> petId
-        locked: {},            // ownerId -> true (confirmed correct)
-        selected: null,        // petId picked by tap
-        phase: 'play',         // play | graded | revealed
-        results: {},           // ownerId -> true/false from the last Submit
-        attempts: 0,
-        lastPlaced: null,
-        justGraded: false
-      };
+    /* Deal the owners into rounds. People with more than one pet stay together in one round.
+       Round sizes come out even (23 owners in 3 rounds: 8, 8 and 7). */
+    function dealRounds() {
+      var groups = {}, names = [];
+      PAIRS.forEach(function (p) {
+        if (!groups[p.owner]) { groups[p.owner] = []; names.push(p.owner); }
+        groups[p.owner].push(p.id);
+      });
+      var list = shuffle(names).map(function (n) { return groups[n]; });
+      list.sort(function (a, b) { return b.length - a.length; });      // big groups first, so they always fit
+      var cap = [], rounds = [], r;
+      for (r = 0; r < ROUNDS; r++) { cap.push(Math.floor(PAIRS.length / ROUNDS) + (r < PAIRS.length % ROUNDS ? 1 : 0)); rounds.push([]); }
+      list.forEach(function (g) {
+        var best = 0;
+        for (r = 1; r < ROUNDS; r++) if (cap[r] > cap[best]) best = r;
+        rounds[best] = rounds[best].concat(g); cap[best] -= g.length;
+      });
+      return rounds.map(function (ids) { return shuffle(ids); });
     }
+    function setupRound(i) {
+      var ids = state.rounds[i];
+      state.round = i;
+      state.pairs = ids.map(function (id) { return byId[id]; });
+      state.order = shuffle(ids);
+      state.placed = {};          // ownerId -> petId
+      state.locked = {};          // ownerId -> true (confirmed correct)
+      state.selected = null;      // petId picked by tap
+      state.phase = 'play';       // play | graded | revealed | final
+      state.results = {};         // ownerId -> true/false from the last Submit
+      state.attempts = 0;
+      state.lastPlaced = null;
+      state.justGraded = false;
+    }
+    function fresh() {
+      state = { rounds: dealRounds(), firstTry: [] };
+      setupRound(0);
+    }
+    function total() { return state.pairs.length; }
+    function isLast() { return state.round >= ROUNDS - 1; }
     function ownerOf(petId) {
       for (var k in state.placed) if (state.placed[k] === petId) return k;
       return null;
@@ -102,7 +129,7 @@
       return '<button type="button" class="pet' + (where === 'slot' ? ' inslot' : '') + (selected ? ' sel' : '') + '"' +
         ' data-pet="' + pet.id + '" data-where="' + where + '"' + (disabled ? ' disabled' : '') +
         (where === 'shelf' ? ' aria-pressed="' + (selected ? 'true' : 'false') + '"' : '') +
-        ' aria-label="' + esc(pet.type) + ', photo ' + (pet.i + 1) + '">' + face(pet) + '</button>';
+        ' aria-label="' + esc(pet.pet) + ', ' + esc(pet.type) + '">' + face(pet) + '<span class="pn">' + esc(pet.pet) + '</span></button>';
     }
 
     function render() {
@@ -118,7 +145,8 @@
       var play = state.phase === 'play';
       document.body.classList.toggle('has-selection', !!state.selected && play);
 
-      wall.innerHTML = PAIRS.map(function (p, idx) {
+      if (state.phase === 'final') { renderFinal(); return; }
+      wall.innerHTML = state.pairs.map(function (p, idx) {
         var petId = state.placed[p.id];
         var isLocked = !!state.locked[p.id];
         var cls = '';
@@ -128,9 +156,9 @@
         if (state.justGraded) anim = cls === 'ok' ? ' cheer' : cls === 'bad' ? ' shake' : '';
 
         var res;
-        if (cls === 'ok') res = 'Match · ' + esc(p.pet);
+        if (cls === 'ok') res = 'Match · ' + esc(byId[petId].pet);
         else if (cls === 'bad') res = 'Not a match';
-        else if (cls === 'rev') res = 'Answer · ' + esc(p.pet);
+        else if (cls === 'rev') res = 'Answer · ' + esc(byId[petId].pet);
         else res = petId ? 'Pet placed' : 'Needs a pet';
 
         var slot;
@@ -157,26 +185,29 @@
       shelf.innerHTML = onShelf.map(function (id) { return petBtn(byId[id], 'shelf', false, state.selected === id); }).join('');
       shelf.hidden = !play || onShelf.length === 0;
 
-      var n = count(state.placed), correct = count(state.locked);
+      var T = total(), n = count(state.placed), correct = count(state.locked);
+      var rd = ROUNDS > 1 ? '<span class="rd">Round ' + (state.round + 1) + ' of ' + ROUNDS + '</span>' : '';
+      var nextBtn = function (primary) {
+        return '<button type="button" class="btn' + (primary ? '' : ' ghost') + '" data-act="next">' + (isLast() ? 'See my score' : 'Next round') + '</button>';
+      };
       var status = '', actions = '';
       if (state.phase === 'play') {
-        status = state.selected
+        status = rd + (state.selected
           ? 'Now tap a frame.'
-          : '<strong>' + n + '/' + TOTAL + '</strong> placed' + (state.attempts ? ' · attempt ' + (state.attempts + 1) : '');
-        actions = '<button type="button" class="btn" data-act="submit"' + (n < TOTAL ? ' disabled' : '') + '>Submit</button>';
+          : '<strong>' + n + '/' + T + '</strong> placed' + (state.attempts ? ' · attempt ' + (state.attempts + 1) : ''));
+        actions = '<button type="button" class="btn" data-act="submit"' + (n < T ? ' disabled' : '') + '>Submit</button>';
       } else if (state.phase === 'graded') {
-        if (correct === TOTAL) {
-          status = '<strong>' + correct + '/' + TOTAL + '</strong> correct. Every pet is home.';
-          actions = '<button type="button" class="btn" data-act="reset">Play again</button>';
+        if (correct === T) {
+          status = rd + '<strong>' + correct + '/' + T + '</strong> correct. Every pet is home.';
+          actions = nextBtn(true);
         } else {
-          status = '<strong>' + correct + '/' + TOTAL + '</strong> correct';
+          status = rd + '<strong>' + correct + '/' + T + '</strong> correct';
           actions = '<button type="button" class="btn" data-act="fix">Fix the wrong ones</button>' +
-            '<button type="button" class="btn ghost" data-act="reveal">Reveal answers</button>' +
-            '<button type="button" class="btn ghost" data-act="reset">Start over</button>';
+            '<button type="button" class="btn ghost" data-act="reveal">Reveal answers</button>' + nextBtn(false);
         }
       } else {
-        status = 'Answers revealed';
-        actions = '<button type="button" class="btn" data-act="reset">Play again</button>';
+        status = rd + 'Answers revealed';
+        actions = nextBtn(true);
       }
       statusEl.innerHTML = status;
       actionsEl.innerHTML = actions;
@@ -202,31 +233,67 @@
       state.lastPlaced = ownerId;
     }
 
+    /* A pet is correct when it belongs to the owner of that frame. Someone with two pets can
+       take either of them in either of their frames. */
+    function isMatch(p, petId) { return !!petId && byId[petId].owner === p.owner; }
+
     function grade() {
-      if (count(state.placed) < TOTAL) return;
+      if (count(state.placed) < total()) return;
       state.attempts++;
       state.results = {};
-      PAIRS.forEach(function (p) {
-        var ok = state.placed[p.id] === p.id;
+      var right = 0;
+      state.pairs.forEach(function (p) {
+        var ok = isMatch(p, state.placed[p.id]);
         state.results[p.id] = ok;
-        if (ok) state.locked[p.id] = true;
+        if (ok) { state.locked[p.id] = true; right++; }
       });
+      if (state.firstTry[state.round] === undefined) state.firstTry[state.round] = right;   // score counts the first Submit
       state.phase = 'graded';
       state.justGraded = true;
+    }
+    function reveal() {
+      var used = {};
+      state.pairs.forEach(function (p) { if (state.locked[p.id]) used[state.placed[p.id]] = true; });
+      state.pairs.forEach(function (p) {
+        if (state.locked[p.id]) return;
+        var pick = state.pairs.filter(function (q) { return q.owner === p.owner && !used[q.id]; })[0];
+        used[pick.id] = true;
+        state.placed[p.id] = pick.id;
+        state.locked[p.id] = true;
+      });
+      state.phase = 'revealed';
+    }
+    function renderFinal() {
+      var sum = 0, all = 0;
+      var lines = state.rounds.map(function (ids, r) {
+        var got = state.firstTry[r] || 0; sum += got; all += ids.length;
+        return '<li><span class="cap">Round ' + (r + 1) + '</span><b>' + got + ' of ' + ids.length + '</b></li>';
+      }).join('');
+      var perfect = sum === all;
+      wall.innerHTML = '<li class="final"><p class="cap">Final score</p>' +
+        '<p class="big"><strong>' + sum + '</strong> of ' + all + '</p>' +
+        '<p class="sub">' + (perfect ? 'Every pet matched on the first try.' : 'pets matched to the right person on the first try.') + '</p>' +
+        '<ul class="rounds">' + lines + '</ul>' +
+        '<p class="sub">Play again and the people and pets get shuffled into new rounds.</p></li>';
+      shelf.hidden = true; shelf.innerHTML = '';
+      statusEl.innerHTML = '<span class="rd">Done</span><strong>' + sum + '/' + all + '</strong> on the first try';
+      actionsEl.innerHTML = '<button type="button" class="btn" data-act="reset">Play again</button>';
+      document.body.classList.remove('has-selection');
+      state.lastPlaced = null; state.justGraded = false;
     }
     function act(name) {
       if (name === 'submit') grade();
       else if (name === 'fix') {
-        PAIRS.forEach(function (p) { if (!state.locked[p.id]) delete state.placed[p.id]; });
+        state.pairs.forEach(function (p) { if (!state.locked[p.id]) delete state.placed[p.id]; });
         state.results = {};
         state.selected = null;
         state.phase = 'play';
-      } else if (name === 'reveal') {
-        PAIRS.forEach(function (p) { state.placed[p.id] = p.id; state.locked[p.id] = true; });
-        state.phase = 'revealed';
+      } else if (name === 'reveal') reveal();
+      else if (name === 'next') {
+        if (isLast()) state.phase = 'final'; else setupRound(state.round + 1);
       } else if (name === 'reset') fresh();
       render();
-      if (name === 'reset') window.scrollTo(0, 0);
+      if (name === 'reset' || name === 'next') window.scrollTo(0, 0);
     }
 
     /* Taps and clicks */
