@@ -160,7 +160,7 @@
         if (cls === 'ok') res = 'Match · ' + esc(byId[petId].owner);
         else if (cls === 'bad') res = 'Not a match';
         else if (cls === 'rev') res = 'Answer · ' + esc(byId[petId].owner);
-        else res = petId ? 'Face placed' : 'Needs a face';
+        else res = petId ? '' : 'Pick a Person';
 
         var slot;
         if (petId) {
