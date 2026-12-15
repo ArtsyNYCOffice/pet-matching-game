@@ -199,7 +199,7 @@
         actions = '<button type="button" class="btn" data-act="submit"' + (n < T ? ' disabled' : '') + '>Submit</button>';
       } else if (state.phase === 'graded') {
         if (correct === T) {
-          status = rd + '<strong>' + correct + '/' + T + '</strong> correct. Every face found its pet.';
+          status = rd + '<strong>' + correct + '/' + T + '</strong> correct. Every pet found their person!';
           actions = nextBtn(true);
         } else {
           status = rd + '<strong>' + correct + '/' + T + '</strong> correct';
